@@ -1,0 +1,31 @@
+# Legacy console prototypes and their local race data
+/Программа.cpp
+/Мужчины/
+/Женщины/
+/Биатлонный менеджер/
+/*.zip
+
+# Local IDE settings
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.user.*
+
+# CMake and compiled output
+/build/
+/build-*/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+
+# Local environment
+.env
+.env.local
