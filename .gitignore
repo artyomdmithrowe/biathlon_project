@@ -29,3 +29,7 @@ CMakeUserPresets.json
 # Local environment
 .env
 .env.local
+
+# Local source reports and derived athlete ratings
+/local-data/
+__pycache__/
