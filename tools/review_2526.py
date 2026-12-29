@@ -98,7 +98,7 @@ td small{{display:block;color:#536f83}}td:last-child{{white-space:normal;min-wid
 tr:hover{{background:#f3fcfa}}#shots+.scroll td:nth-child(4){{background:#fff2d9;color:#81440c}}
 footer{{padding:24px 0;color:#546d7b}}
 </style><header><div><small>BIATHLON MANAGER · 2025/26</small><h1>Проверка характеристик</h1>
-Сводные профили · Кубок мира, Кубок IBU и Юниорский кубок IBU</div></header>
+Сводные профили · От {season['minFinishes']} личных финишей суммарно в Кубке мира, Кубке IBU и Юниорском кубке IBU</div></header>
 <main><nav><a href="#shots">Длинные серии · {len(shots)}</a><a href="#outside">Вне коврика · {len(outside)}</a><a href="#changes">Рейтинги до и после</a>
 <a href="#copies">Перенос балла · {len(copied)}</a><a href="ratings.html">Калькулятор ↗</a></nav>
 <p><b>Исключённые времена сохранены для проверки.</b> Длинные серии исключены из обоих расчётов. Задержки только вне коврика исключены из Range Time. Среднее арифметическое считается по оставшимся отставаниям. Попадания и промахи учтены полностью. Здесь показаны и участники ниже порога отбора.

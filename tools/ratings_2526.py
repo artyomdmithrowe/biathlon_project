@@ -7,7 +7,8 @@ import math
 import re
 from fetch_2526 import ROOT, BASE, races, report
 
-LIMIT = {"SWRL":5, "SIBU":5, "JIBU":3}
+CUPS = ("SWRL", "SIBU", "JIBU")
+MIN_FINISHES = 3
 ALIASES = {
     ("BOTN Johan-Olav","NOR"):"BOTN Johan-Olav Smoerdal",
     ("ANDERSON Lucy","USA"):"ANDERSON Luci",
@@ -97,7 +98,7 @@ def read_race(path):
 
 def load():
     data={}
-    for cup in LIMIT:
+    for cup in CUPS:
         for sex in "MW":
             data[cup,sex]={path:read_race(path) for path in races(cup,sex)}
     return data
@@ -175,7 +176,7 @@ def add_adjustments(out):
         src["level"] = [None]*(1+len(src["stance"]))
     for sex in "MW":
         upper = {}
-        for cup in ("SWRL","SIBU","JIBU","ALL"):
+        for cup in (*CUPS,"ALL"):
             rows = [p for p in out["profiles"] if p["sex"]==sex and p["view"]==cup]
             diffs = defaultdict(list)
             pool = defaultdict(list)
@@ -281,7 +282,7 @@ def measurements(rr):
 
 def anchor(data, sex):
     # Equate the levels by the median gap of athletes present in adjacent cups.
-    offsets={cup:{} for cup in LIMIT}
+    offsets={cup:{} for cup in CUPS}
     audit=[]
     for stat in STATS:
         offsets['SWRL'][stat]=0
@@ -298,14 +299,14 @@ def anchor(data, sex):
     return offsets,audit
 
 def summarize(data,sex,view,offsets):
-    cups=list(LIMIT) if view=="ALL" else [view]
+    cups=CUPS if view=="ALL" else (view,)
     people=sorted(set().union(*(data[c,sex] for c in cups)))
     results=[]
     for name,nat in people:
         groups={c:data[c,sex].get((name,nat),[]) for c in cups}
         counts={c:len(v) for c,v in groups.items() if v}
-        eligible=any(n>=LIMIT[c] for c,n in counts.items())
         rows=[r for v in groups.values() for r in v]
+        eligible=len(rows)>=MIN_FINISHES
         shots=sum(r['shots'] for r in rows)
         ph=sum(r['ph'] for r in rows)
         sh=sum(r['sh'] for r in rows)
@@ -409,12 +410,13 @@ def calculate(races_by_group):
                 sha256=report(path).with_suffix('.sha256').read_text(),finishers=len(rows),
                 omittedCourse=sum(not x['course'] for x in rows if x['event'] in ('SP','IN','SI')),
                 omittedRange=sum(x['ranges'].count(None) for x in rows)))
-    out=dict(version="2526.6",season="2025/26",profiles=[],checks=checks,defaults=DEFAULTS,
+    out=dict(version="2526.8",season="2025/26",minFinishes=MIN_FINISHES,
+             profiles=[],checks=checks,defaults=DEFAULTS,
              calibration=[],parameters=[],sources=sources)
     for sex in "MW":
         offsets,audit=anchor(data,sex)
         out['calibration']+=audit
-        for view in ['ALL',*LIMIT]:
+        for view in ['ALL',*CUPS]:
             profiles,params=summarize(data,sex,view,offsets)
             out['profiles']+=profiles
             out['parameters']+=params
@@ -456,7 +458,7 @@ if __name__=="__main__":
     for check in out['checks']:
         print(check)
     for sex in 'MW':
-        for cup in ['ALL',*LIMIT]:
+        for cup in ['ALL',*CUPS]:
             profiles=[x for x in out['profiles'] if x['view']==cup and x['sex']==sex]
             top=sorted((x for x in profiles if x['overall']), key=lambda x:-x['overall'])
             print(sex,cup,len(profiles),sum(x['eligible'] for x in profiles),len(top),

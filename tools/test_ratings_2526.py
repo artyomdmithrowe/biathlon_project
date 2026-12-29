@@ -32,7 +32,7 @@ class ProfileTest(unittest.TestCase):
         race = dict(speed=[1],endurance=[],prone=[2],standing=[3],shots=5,ph=5,sh=4)
         individual = dict(race,speed=[],endurance=[3],shots=10,ph=5,sh=7)
         data = {('SWRL','M'):{
-            ('A','TST'):[race]*4+[individual],('B','TST'):[race]*4,('C','TST'):[race]*5}}
+            ('A','TST'):[race]*4+[individual],('B','TST'):[race]*2,('C','TST'):[race]*3}}
         (a,b,c),_ = model.summarize(data,'M','SWRL',{})
         self.assertAlmostEqual(a['pronePct'],100*25/30)
         self.assertAlmostEqual(a['standingPct'],100*23/30)
@@ -47,11 +47,39 @@ class ProfileTest(unittest.TestCase):
         self.assertIsNone(c['metrics']['endurance']['delta'])
         self.assertTrue(c['overall'])
 
+    def test_season_threshold_combines_cups(self):
+        race=dict(speed=[1],endurance=[],prone=[2],standing=[3],shots=5,ph=5,sh=4)
+        data={('SWRL','W'):{('A','TST'):[race],('B','TST'):[race]*2},
+              ('SIBU','W'):{('A','TST'):[race],('B','TST'):[race]},
+              ('JIBU','W'):{('A','TST'):[race],('C','TST'):[race]*2}}
+        offsets={cup:dict.fromkeys(model.STATS,0) for cup in model.CUPS}
+        (a,b,c),_=model.summarize(data,'W','ALL',offsets)
+        for profile in (a,b):
+            self.assertTrue(profile['eligible'])
+            self.assertEqual(profile['n'],3)
+            self.assertEqual(profile['shots'],15)
+            self.assertIsNotNone(profile['overall'])
+        self.assertFalse(c['eligible'])
+        self.assertIsNone(c['overall'])
+        for cup in model.CUPS:
+            profiles,_=model.summarize(data,'W',cup,{})
+            self.assertFalse(any(p['eligible'] for p in profiles))
+
+    def test_three_junior_finishes(self):
+        race=dict(speed=[1],endurance=[],prone=[2],standing=[3],shots=5,ph=5,sh=4)
+        data={(cup,'W'):{} for cup in model.CUPS}
+        data['JIBU','W'][('A','TST')]=[race]*3
+        offsets={cup:dict.fromkeys(model.STATS,0) for cup in model.CUPS}
+        for view in ('JIBU','ALL'):
+            (profile,),_=model.summarize(data,'W',view,offsets)
+            self.assertTrue(profile['eligible'])
+            self.assertIsNotNone(profile['overall'])
+
     def test_reverse_and_no_source(self):
         race=dict(speed=[],endurance=[2],prone=[1],standing=[1],shots=10,ph=8,sh=8)
         data={('SWRL','W'):{('A','TST'):[race]*5,
                             ('B','TST'):[dict(race,endurance=[])]*5,
-                            ('C','TST'):[race]*4}}
+                            ('C','TST'):[race]*2}}
         (a,b,c),_=model.summarize(data,'W','SWRL',{})
         self.assertEqual(a['copiedFrom'],{'speed':'endurance'})
         self.assertEqual(a['metrics']['speed']['score'],100)
@@ -188,10 +216,12 @@ class SeasonTest(unittest.TestCase):
         self.assertEqual(season,json.loads((model.ROOT/'ratings.json').read_text('utf8')))
         self.assertEqual(len({r['path'] for r in season['sources']}),116)
         self.assertEqual(season['timing'],'shooting')
+        self.assertEqual(season['minFinishes'],3)
         comparison=season['rangeComparison']
         self.assertEqual(comparison['timing'],'range')
         for x,y in zip(season['profiles'],comparison['profiles'],strict=True):
-            for key in ('name','nat','sex','view','metrics','overall','ph','sh','shots'):
+            self.assertEqual(x['eligible'],x['n']>=3)
+            for key in ('name','nat','sex','view','eligible','metrics','overall','ph','sh','shots'):
                 self.assertEqual(x[key],y[key])
             for key in ('speed','endurance','pronePct','standingPct'):
                 self.assertEqual(x['fromAdjusted'][key],y['fromAdjusted'][key])
@@ -210,7 +240,7 @@ class SeasonTest(unittest.TestCase):
                         self.assertEqual(p['metrics'][key]['n'],len(used))
         for sex in 'MW':
             rows=[r for r in season['profiles'] if r['sex']==sex]
-            for cup in ['ALL',*model.LIMIT]:
+            for cup in ['ALL',*model.CUPS]:
                 athletes=[x for x in rows if x['view']==cup]
                 for stat in model.STATS:
                     scores=[x['metrics'][stat]['score'] for x in athletes
@@ -254,7 +284,7 @@ class SeasonTest(unittest.TestCase):
                            and r['view']!='ALL']
                     for k in ('n','ph','sh','shots'):
                         self.assertEqual(x[k],sum(r[k] for r in parts))
-                    self.assertEqual(x['eligible'],any(r['eligible'] for r in parts))
+                    self.assertEqual(x['eligible'],sum(r['n'] for r in parts)>=3)
                     for k,gap in x['gaps'].items():
                         if gap is not None:
                             weighted=sum(p['gapCounts'][k]*(p['gaps'][k] or 0) for p in parts)
