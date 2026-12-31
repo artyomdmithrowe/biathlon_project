@@ -5,7 +5,9 @@ from statistics import mean, median, pstdev
 import json
 import math
 import re
-from fetch_2526 import ROOT, BASE, races, report
+from fetch_2526 import ROOT, BASE, OLYMPICS, olympic_result, races, report
+from birthdays_2526 import attach_birthdays
+from stability_2526 import attach_stability, check_endurance
 
 CUPS = ("SWRL", "SIBU", "JIBU")
 MIN_FINISHES = 3
@@ -15,6 +17,14 @@ ALIASES = {
     ("DMYTRENKO Valeriya","UKR"):"DMYTRENKO Valeriia",
     ("KERANEN Noora","FIN"):"KERANEN Noora Kaisa",
     ("CANDAU--ARMAND Namou","FRA"):"CANDAU-ARMAND Namou",
+}
+# Olympic reports use NOC codes and sometimes a longer form of the athlete's name.
+OLYMPIC_IDENTITIES = {
+    ("SLETTEMARK Sondre","DEN"):("SLETTEMARK Sondre","GRL"),
+    ("SLETTEMARK Ukaleq Astri","DEN"):("SLETTEMARK Ukaleq Astri","GRL"),
+    ("BUENEMANN de BESCHE Anne","DEN"):("DE BESCHE Anne","DEN"),
+    ("SABULE Annija Keita","LAT"):("SABULE Annija","LAT"),
+    ("ANDERSON Lucinda","USA"):("ANDERSON Luci","USA"),
 }
 HEADER = re.compile(r"^=?(\d+) (\d+) (.+) ([A-Z]{3}) (\d+) ([\d:.]+) [\d:+.]+ =?(\d+)$")
 def lines(path):
@@ -36,6 +46,25 @@ def mat_time(value, range_time):
         return None
     return value
 
+def check_olympic_results(path, rows):
+    """Compare the original C77 identities and all shooting bouts against C73."""
+    event=path.split("/")[2][2:]
+    results=[]
+    for line in lines(olympic_result(path)):
+        match=re.fullmatch(r"=?(\d+) (\d+) (.+) ([A-Z]{3}) (.+)",line)
+        if not match:
+            continue
+        place,bib,name,nat,tail=match.groups()
+        # Individual has a ski time and pursuit a start delay before the misses.
+        fields=tail.split()[int(event in ("IN","PU")):]
+        n=2 if event=="SP" else 4
+        misses=list(map(int,fields[:n]))
+        assert sum(misses)==int(fields[n]),(path,line)
+        results.append((int(place),int(bib),name,nat,misses))
+    assert len(results)==len(rows),(path,len(results),len(rows))
+    for result,row in zip(results,rows,strict=True):
+        assert result==tuple(row[k] for k in ("place","bib","name","nat","misses")),(path,result)
+
 def read_race(path):
     ls = lines(path)
     event = path.split("/")[2][2:4]
@@ -53,7 +82,6 @@ def read_race(path):
         assert match, (path,line)
         place,bib,name,nat,miss,result,rk = match.groups()
         assert place==rk
-        name = ALIASES.get((name,nat),name)
         block=ls[idx+1:idx+8]
         def find(label):
             return next(v for v in block if v.startswith(label))
@@ -91,6 +119,13 @@ def read_race(path):
         for key,pos in [("ph","P"),("sh","S")]:
             row[key]=row["shots"]-sum(m for m,p in zip(misses,stance) if p==pos)
         rows.append(row)
+    olympic=path.startswith(OLYMPICS+"/")
+    if olympic:
+        check_olympic_results(path,rows)
+    for row in rows:
+        key=row["name"],row["nat"]
+        name,nat=OLYMPIC_IDENTITIES.get(key,key) if olympic else key
+        row["name"],row["nat"]=ALIASES.get((name,nat),name),nat
     assert rows and len(set((x['name'],x['nat']) for x in rows))==len(rows),path
     assert len(set(x['bib'] for x in rows))==len(rows),path
     assert all(x['place']==i or (i>1 and x['place']==rows[i-2]['place']) for i,x in enumerate(rows,1)),path
@@ -400,17 +435,26 @@ def calculate(races_by_group):
                   ('SIBU','W'):140,('JIBU','M'):125,('JIBU','W'):115}
         assert len(std)==expected[cup,sex],(cup,sex,len(std))
         for key,places in std.items():
-            assert sorted(places)==sorted(x['place'] for x in athletes[key]),(cup,sex,key,places)
+            # Olympic finishes contribute to skills but not to World Cup standings.
+            ranked=[x['place'] for x in athletes[key] if not x['path'].startswith(OLYMPICS+"/")]
+            assert sorted(places)==sorted(ranked),(cup,sex,key,places)
         checks.append(dict(cup=cup,sex=sex,verified=len(std),races=len(rr),
                            finishes=sum(map(len,rr.values())),people=len(athletes)))
         for path,rows in rr.items():
             text=lines(path)
-            sources.append(dict(cup=cup,sex=sex,path=path,venue=text[1],event=text[3],
-                date=text[4].split(chr(92))[1].strip(),url=BASE+path+'.pdf',
+            olympic=path.startswith(OLYMPICS+"/")
+            sources.append(dict(cup=cup,sex=sex,path=path,olympic=olympic,
+                venue=text[0].removesuffix(" Biathlon") if olympic else text[1],
+                event=text[2] if olympic else text[3],
+                date=text[4] if olympic else text[4].split(chr(92))[1].strip(),url=BASE+path+'.pdf',
                 sha256=report(path).with_suffix('.sha256').read_text(),finishers=len(rows),
                 omittedCourse=sum(not x['course'] for x in rows if x['event'] in ('SP','IN','SI')),
                 omittedRange=sum(x['ranges'].count(None) for x in rows)))
-    out=dict(version="2526.8",season="2025/26",minFinishes=MIN_FINISHES,
+            if olympic:
+                result=olympic_result(path)
+                sources[-1].update(resultUrl=BASE+result+".pdf",
+                    resultSha256=report(result).with_suffix(".sha256").read_text())
+    out=dict(version="2526.12",season="2025/26",minFinishes=MIN_FINISHES,
              profiles=[],checks=checks,defaults=DEFAULTS,
              calibration=[],parameters=[],sources=sources)
     for sex in "MW":
@@ -444,6 +488,9 @@ def compile_season():
             p["reviews"]=[f for f in flags.get(key,[])
                           if p["view"] in ("ALL",out["sources"][f["race"]]["cup"])]
             p["beforeExclusions"]=old["fromAdjusted"]
+    attach_birthdays(out, groups)
+    attach_stability(out, groups, intervals)
+    out["enduranceTrials"]=check_endurance(out)
     return out
 
 if __name__=="__main__":

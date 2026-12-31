@@ -97,6 +97,100 @@ table.audit tr.flagged td{background:#fff3dc;color:#6c3206}
 .reviewNote p{margin:3px 0}
 #preview .copy{color:#165180}
 #preview div:last-child .copy{color:#fff}
+[hidden]{display:none!important}
+#stabilityInfo details{background:#f3f7fa;border:1px solid #d7e3eb}
+#stabilityInfo summary{cursor:pointer;color:#20425a}
+#testScores,.spreadGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+#testScores div,.spreadGrid>div{background:white;padding:12px;border-radius:8px;border:1px solid #d7e3eb}
+#testScores b{display:block;font-size:21px;color:#16536a}
+#testScores .best{background:#dbf4ed;border-color:#85ccbc}
+.stableCell{min-width:116px;text-align:left}
+.stableCell b{display:inline-block;min-width:24px}
+.stableCell meter{width:76px;height:12px;vertical-align:middle;accent-color:#00776c}
+.stableCell meter::-webkit-meter-optimum-value{background:#15867b}
+.stableCell small{margin-top:4px}
+#ageNote{font-size:13px;color:#47617a}
+#stableModes,.stableOptions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#stableModes button{font-size:14px;font-weight:600}
+#stableModes label{margin-left:auto}
+#stableModes select{max-width:100%;font-size:14px}
+#stableSummary{font-size:14px;line-height:1.5;padding:8px 0;color:#40576a}
+#stableParams{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));margin:12px 0}
+#stableParams fieldset{margin:0;min-width:0;border:1px solid #d2e1e8;border-radius:8px;background:white;display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#stableParams legend{color:#0d5454;font-weight:650}
+#stableParams label{font-size:12px;color:#456074}
+#stableParams input{min-width:0;width:100%;padding:5px 7px;font-size:14px;display:block;min-height:34px;margin-top:4px}
+#stableParams input:disabled{background:#e9eff2}
+#stableParams small{grid-column:1/-1;color:#47617a}
+#stableHist{overflow:auto}
+#stableHist th:first-child{position:sticky;left:0;z-index:1;background:#e9f0f5}
+#stableHist th,#stableHist td{white-space:nowrap}
+#histogram .histOptions{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0}
+#histogram input{min-height:0;min-width:0;vertical-align:middle;accent-color:#08665f}
+#twoRaceOption{display:block;margin:10px 0}
+#twoRaceOption select,#histogram select{min-height:32px;padding:4px 8px}
+.stableCell small.baseNote{color:#895300;font-weight:650}
+.stableCell small.twoOnly{color:#7f531d}
+#stableHist td,#stableHist th{position:static;min-width:0;font-size:13px;text-align:center;padding:8px;font-weight:500}
+#stableHist th:first-child,#stableHist td:first-child{text-align:left;font-weight:650}
+#stableHist td{background:linear-gradient(90deg,#c8ede6 var(--share,0%),white 0)}
+#stableHist button{font-size:13px;padding:0 4px}
+#stableHist td:last-child{background:#e9eff2}
+.spreadGrid .scorePair{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:650;color:#00665c}
+.spreadGrid .scorePair small{font-size:12px;font-weight:500;color:#486579}
+.spreadGrid .scorePair .muted{color:#516678;font-weight:400}
+#stabilityInfo .stableOptions{justify-content:space-between}
+@media(max-width:650px){#stableModes label{margin:0;width:100%}#stableParams{grid-template-columns:1fr}#stableModes button{flex:auto}}
+.combined #head{position:sticky;top:0;z-index:4}
+.combined #head th{position:static;color:#29475c;padding:7px 10px;text-align:center}
+.combined #head .skiBand,.combined #head .shootBand{font-size:14px;letter-spacing:.2px;color:#fff}
+.combined #head .skiBand{background:#285777}
+.combined #head .shootBand{background:#08665f}
+.combined #head .skiHead{background:#e4eff8}
+.combined #head .shootHead{background:#e0f2ed}
+.combined #head button{display:block;width:100%}
+.combined #head .stableSort{color:#4c6879;font-size:12px;font-weight:500}
+.combined #head button.current{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.combined #head th.person,.combined #body .data td:nth-child(2){position:sticky;left:0;text-align:left;white-space:normal;min-width:139px;max-width:220px;overflow-wrap:anywhere}
+.combined #head th.person{z-index:2}
+.combined #body .data td:nth-child(2){background:#f6f9fb}
+.combined #body .data:is(:hover,:focus,.open) td:nth-child(2){background:#e2f5f1}
+.combined #body .data td{padding:9px 10px;text-align:center}
+.combined #body .data td:nth-child(2){text-align:left}
+.combined #body .data td.skill{min-width:130px;vertical-align:top}
+.combined #body .data td.skiStart{border-left:2px solid #c6dcea}
+.combined #body .data td.shootStart{border-left:2px solid #abd8cd}
+.skillValue{display:flex;align-items:center;justify-content:center;gap:6px;min-height:28px}
+.skillValue small{white-space:normal;max-width:84px;line-height:1.25}
+.combined .stableCell{text-align:center;min-width:105px}
+.skillValue+.stableCell{margin-top:6px;padding-top:5px;border-top:1px solid #dce7ef}
+.combined .stableCell small{margin:1px 0 0}
+.combined .stableCell b{color:#07685f}
+.combined .stableCell meter{width:67px}
+.combined #body td.skill small.copy{white-space:normal}
+.combined #body .data td:last-child{border-left:1px solid #d6e4eb;background:#f3faf8;font-size:16px}
+.combined .spreadGrid{grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+.combined .spreadGrid>div{min-width:0}
+.combined .spreadGrid .mainScore{margin-bottom:6px;font-weight:600;color:#1b506e}
+#levels:has(#levelHome:empty) .timing{border:0;margin:0;padding:0}
+#modelControls #calc{margin-bottom:0}
+#modelControls .levelrow{margin-top:12px}
+#stableModes>strong{font-size:14px}
+.analysisTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.analysisTools>details{margin:0;min-width:0;padding:10px}
+.analysisTools>details[open]{grid-column:1/-1}
+#stabilityInfo:not([hidden])~.filters{margin:12px 0 8px}
+#stabilityInfo:not([hidden])~.line{font-size:13px;gap:6px;margin:7px 0}
+#stabilityInfo:not([hidden])~.line #export{font-size:13px;min-height:32px;padding:6px}
+@media(max-width:1050px){.analysisTools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.analysisTools{grid-template-columns:1fr}}
+@media(max-width:800px){
+ .combined #head tr:nth-child(2) th{left:auto;min-width:0;max-width:none;white-space:nowrap}
+ .combined #head th.person,.combined #body .data td:nth-child(2){min-width:112px;max-width:125px}
+ .combined #body .data td,.combined #head th{padding:7px}
+ .combined #body .data td.skill{min-width:126px}
+ .combined #body .data td:nth-child(2) small{white-space:normal}
+}
 </style>
 <header><div><div><div class="brand">BIATHLON MANAGER &nbsp; / &nbsp; СЕЗОННАЯ БАЗА</div><h1>Характеристики <span>2025/26</span></h1></div>
 <div class="buttons"><button id="M" aria-pressed="true">Мужчины</button><button id="W" aria-pressed="false">Женщины</button></div></div></header>
@@ -105,6 +199,7 @@ table.audit tr.flagged td{background:#fff3dc;color:#6c3206}
 <button data-mode="classic" aria-pressed="true">1 · Прежний рейтинг</button>
 <button data-mode="raw" aria-pressed="false">2 · Отставания</button>
 <button data-mode="points" aria-pressed="false">3 · Новые баллы и калькулятор</button>
+<button data-mode="stability" aria-pressed="false">4 · Характеристики и стабильность</button>
 </nav>
 <p id="hint"></p>
 <section id="levels" hidden aria-label="Сопоставление кубков">
@@ -114,7 +209,7 @@ table.audit tr.flagged td{background:#fff3dc;color:#6c3206}
 <button data-timing="range" aria-pressed="false">Range Time</button>
 <span id="timingHint"></span>
 </div>
-<div class="levelrow">
+<div id="levelHome"><div class="levelrow">
 <label>Поправка на уровень соревнований
 <select id="method">
 <option value="none">Без поправки</option>
@@ -127,9 +222,50 @@ table.audit tr.flagged td{background:#fff3dc;color:#6c3206}
 <label title="Минимум общих спортсменов в гонке или на рубеже. При нехватке используется сезонная медиана">Участников на отрезке<input id="minPeers" type="number" min="1" max="150" step="1"></label>
 <button id="resetLevel">Вернуть исходные пороги и метод</button>
 </div>
-<p id="levelInfo" aria-live="polite"></p>
+<p id="levelInfo" aria-live="polite"></p></div>
 </section>
-<section id="calc" hidden aria-label="Калькулятор рейтинга">
+<section id="stabilityInfo" hidden>
+<details id="modelControls"><summary>Основные баллы и рейтинг · калькулятор</summary>
+<p>Здесь свои веса, шкалы и поправки. Они действуют только на четвёртой вкладке. Стабильность не входит в рейтинг. Поправки для стабильности хода выбираются отдельно.</p>
+<div id="modelLevels"></div>
+</details>
+<div id="stableModes" role="group" aria-label="Способ расчёта стабильности">
+<strong>Стабильность</strong>
+<button data-stable="smoothed" aria-pressed="true">Со сглаживанием</button>
+<button data-stable="absolute" aria-pressed="false">Без сглаживания</button>
+<button data-stable="relative" aria-pressed="false">Прежний · относительный</button>
+<label id="skiChoice">Стабильность хода <select id="stableSki"><option value="adjusted">С поправкой между кубками</option><option value="raw">Без поправки между кубками</option></select></label>
+</div>
+<div id="stableSummary" aria-live="polite"></div>
+<div class="analysisTools">
+<details id="stableControls"><summary>Настройки стабильности</summary>
+<p>Коэффициент задаёт потерю баллов за единицу разброса. База и C управляют сглаживанием. Когда N = C, свой результат и база весят поровну. При C = 0 остаётся исходный балл.</p>
+<label id="twoRaceOption">Если в дисциплине только две гонки, умножить C на
+<select id="twoRaceFactor"><option value="1">1 · без усиления</option><option value="2">2</option><option value="4" selected>4</option></select></label>
+<div id="stableParams"></div>
+<div class="stableOptions"><span>Изменения действуют до перезагрузки страницы.</span><button id="resetStability">Вернуть исходные настройки</button></div>
+</details>
+<details id="histogram"><summary>Распределение баллов по выборке</summary>
+<div class="histOptions"><label>Показатели <select id="histMetric"><option value="stable">Стабильность</option><option value="skills">Основные баллы</option></select></label><label>Шаг <select id="histStep"><option value="5">5 баллов</option><option value="10">10 баллов</option></select></label>
+<label id="histSource"><input type="checkbox" id="measuredOnly"> Только собственные замеры</label></div>
+<p>В ячейках указано число спортсменов. Полоса показывает долю среди получивших балл. Фильтры таблицы действуют и здесь. При выборе собственных замеров переносы и базовые оценки не входят в распределение.</p>
+<div id="stableHist"></div></details>
+<details><summary>Как читать стабильность</summary>
+<p>Чем выше балл, тем ровнее результаты. Стабильность не влияет на общий рейтинг. Отбор в сезонный рейтинг остаётся от трёх финишей. Для собственного балла хода достаточно двух гонок одной дисциплины, для стрельбы нужны три серии в одном положении.</p>
+<p><b>Две гонки.</b> Одна разница между результатами даёт мало информации. Поэтому в этом случае C для хода по умолчанию увеличен вчетверо. Начиная с трёх измерений действует обычное сглаживание.</p>
+<p><b>Нет собственного балла.</b> В режиме со сглаживанием берём середину между базой недостающей характеристики и сглаженным баллом второй характеристики в паре. Объединяем скорость с выносливостью, точность лёжа со стойкой и темп лёжа со стойкой. Без обоих баллов используем базы. Такие оценки отмечены отдельно и не добавляют замеров.</p>
+<p><b>Ход.</b> Для спринтов и индивидуалок отдельно считаем стандартное отклонение отставаний в с/км. Межкубковая поправка может как уменьшать, так и увеличивать разброс. В карточке видны оба варианта.</p>
+<p><b>Точность.</b> Для каждого положения делим разброс промахов в сериях по пять выстрелов на ожидаемый при случайном распределении того же числа промахов. При ×1 даём 80 баллов. Все выстрелы сохранены. Если ожидаемый разброс равен нулю, собственного балла нет.</p>
+<p><b>Темп.</b> Для каждого положения берём разброс собственного времени серии после исключений. Переключатель выше меняет замер между временем на коврике и полным временем рубежа.</p>
+<p><b>Сглаживание.</b> Сначала округляем абсолютный балл и ограничиваем его диапазоном 1–100. Затем считаем <b>база + (балл − база) × N / (N + C)</b> и снова округляем. N — число гонок для хода, выстрелов для точности и рубежей для темпа.</p>
+<p><b>Прежний вариант.</b> Три общие оценки по месту среди спортсменов того же пола и уровня. Здесь темп измеряется по отставаниям, ход учитывает исходные межкубковые поправки. При малой выборке балл приближается к 50.</p></details>
+<details id="validation"><summary>Прогноз выносливости</summary>
+<p>Прогнозируем следующую индивидуалку по более ранним финишам того же спортсмена на том же уровне. Нужно от трёх предыдущих финишей, включая спринт и индивидуалку. Чем меньше средняя абсолютная ошибка в с/км, тем лучше.</p>
+<select id="priorCount" aria-label="Предыдущие индивидуальные гонки"><option value="one">Одна индивидуалка</option><option value="many">Две и более</option><option value="all">Все случаи</option></select>
+<div id="testScores"></div><p id="testSample"></p>
+<p>В смешанном варианте среднее спринтов имеет вес одной дополнительной индивидуалки. Использованы исходные отставания без сезонных поправок. Учитываются пол и выбранный кубок. Поиск и фильтры спортсменов на проверку не влияют. Эксперимент не меняет баллы.</p>
+</details></div></section>
+<div id="calcHome"><section id="calc" hidden aria-label="Калькулятор рейтинга">
 <div class="line"><b>Калькулятор</b><select id="athlete" aria-label="Спортсмен для сравнения"></select>
 <span id="weightSum"></span><button id="restore">Вернуть исходную формулу</button></div>
 <div id="preview" aria-live="polite"></div>
@@ -141,25 +277,26 @@ table.audit tr.flagged td{background:#fff3dc;color:#6c3206}
 <div id="controls"></div>
 <p>Под ползунками показаны баллы за отставание на 1, 5 и 10 секунд в соответствующих единицах. Настройки сохраняются в скачанной выборке JSON. При перезагрузке страницы вернутся исходные значения.</p>
 </details>
-</section>
+</section></div>
 <div class="filters">
-<select id="cup" aria-label="Соревнования"><option value="ALL">Все три кубка</option><option value="SWRL">Кубок мира</option><option value="SIBU">Кубок IBU</option><option value="JIBU">Юниорский кубок</option></select>
+<select id="cup" aria-label="Соревнования"><option value="ALL">Все кубки и Олимпиада</option><option value="SWRL">Кубок мира + ОИ</option><option value="SIBU">Кубок IBU</option><option value="JIBU">Юниорский кубок</option></select>
 <select id="nation" aria-label="Сборная"></select>
-<select id="scope" aria-label="Полнота и пометки"><option value="ok">Прошли отбор</option><option value="copied">С переносом балла</option><option value="review">Исключённые замеры · все</option><option value="excluded">Исключены в текущем режиме</option><option value="full">Полный профиль</option><option value="missing">Есть пропуски после отбора</option><option value="small">Ниже порога</option><option value="any">Все финишировавшие</option></select>
+<select id="scope" aria-label="Полнота и пометки"><option value="ok">Прошли отбор</option><option value="copied">С переносом балла</option><option value="paired" hidden>Стабильность по паре</option><option value="baseOnly" hidden>Стабильность по базе</option><option value="measured" hidden>Стабильность · все шесть по замерам</option><option value="review">Исключённые замеры · все</option><option value="excluded">Исключены в текущем режиме</option><option value="full">Полный профиль</option><option value="missing">Есть пропуски после отбора</option><option value="small">Ниже порога</option><option value="any">Все финишировавшие</option></select>
 <input id="query" type="search" aria-label="Имя или страна" placeholder="Фамилия латиницей или код страны">
 <button id="reset">Сбросить</button></div>
+<div id="ageNote"></div>
 <div class="line"><div id="stats" aria-live="polite"></div><a href="review.html" target="_blank" rel="noopener">Все пометки сезона ↗</a><button id="export">Скачать выборку JSON</button></div>
-<div class="frame"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div class="frame"><table id="profiles"><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <footer><p>Нажмите на заголовок для сортировки или на строку для разбора оценки. Под процентами указаны попадания и выстрелы. Для точности используем все подтверждённые выстрелы, даже если время серии исключено.</p>
 <details><summary>Как читать характеристики</summary>
-<p><b>Перенос.</b> Если у прошедшего отбор есть только один из двух лыжных баллов, второй равен ему. Синим подписан источник. Перенос не создаёт отставаний и дополнительных гонок. В каждом кубке учитываются только его старты.</p>
+<p><b>Перенос основного балла.</b> Если у прошедшего отбор есть только один из двух лыжных баллов, второй равен ему. Синим подписан источник. Перенос не создаёт отставаний и дополнительных гонок. В каждом кубке учитываются только его старты.</p>
 <p><b>Исключённые замеры.</b> Серии от 90 с исключены из обоих режимов. То же правило действует, если серия минимум вдвое дольше медианы остальных серий из того же положения и превышает её минимум на 40 с при наличии ещё четырёх серий. Разница от 60 с между временем рубежа и коврика исключает только Range Time. Остальные отставания усредняются арифметически. Попадания и промахи сохранены.</p>
-<p><b>Выборка.</b> Для рейтинга нужно минимум <span id="minFinishes"></span> личных финиша за сезон. В сводном профиле складываем финиши во всех трёх кубках. В таблице отдельного кубка считаем только его финиши. Олимпиада и эстафеты исключены.</p>
+<p><b>Выборка.</b> Для рейтинга нужно минимум <span id="minFinishes"></span> личных финиша за сезон. В сводном профиле складываем финиши во всех трёх кубках и на Олимпиаде. Восемь личных гонок ОИ входят в группу Кубка мира с тем же весом. В карточке спортсмена финиши КМ и ОИ показаны отдельно. Эстафеты исключены.</p>
 <p><b>Прежний расчёт хода.</b> Скорость оценивается по спринтам, выносливость по классическим и коротким индивидуальным гонкам. Темп по Range Time рассчитан отдельно для каждого положения. Сравниваются относительные отклонения от медианы гонки или конкретного рубежа. Чем меньше времени, тем лучше. У лидера 100, каждая 0,1 стандартного отклонения от него стоит 1 балл после округления разницы. Золотой фон — 100, зелёный — от 90.</p>
 <p><b>Точность.</b> Сумма попаданий делится на сумму выстрелов отдельно для каждого положения. Показываем до двух знаков после запятой. Точность без сглаживания и бонусов лидеру. Прочерк означает отсутствие оценки. Результаты на малой выборке требуют осторожности.</p>
 <p><b>Отставания.</b> В каждой гонке вычитаем минимальное пригодное время хода и делим разницу на дистанцию из протокола. Для скорострельности по умолчанию сравниваем Shooting Time — время на коврике с подготовкой. Для сравнения доступен Range Time — полный проезд через стрельбище со стрельбой. Из выбранного времени вычитаем минимум по тому же показателю на том же рубеже гонки. При смене показателя отдельно пересчитываются поправки между кубками. В среднее входят все подходящие гонки или рубежи с равным весом. Лидер каждого отрезка определяется до отбора по числу гонок. Число измерений указано под отставанием.</p>
 <p><b>Пересчёт на уровень КМ.</b> У общего участника из среднего отставания в верхнем кубке вычитаем результат в нижнем. В режиме по гонкам берём конкретный спринт, индивидуальную гонку или рубеж. В остальных режимах сравниваем сезонные средние. Для ЮК сначала приводим Кубок IBU к шкале КМ. Каждый спринт, индивидуальная гонка или рубеж имеет один голос в среднем для своей характеристики. Фильтры таблицы не меняют ориентиры.</p>
-<p><b>Новые баллы.</b> В расчёт идут скорректированные средние до округления. Отрицательный результат сохраняется в секундах и даёт 100 баллов. Точность остаётся фактической и округляется до целого в третьем режиме. При положительном весе пропущенной оценки итог отсутствует. Разница в баллах приводится относительно прежнего рейтинга.</p>
+<p><b>Новые баллы.</b> В расчёт идут скорректированные средние до округления. Отрицательный результат сохраняется в секундах и даёт 100 баллов. Точность остаётся фактической и округляется до целого на третьей и четвёртой вкладках. При положительном весе пропущенной оценки итог отсутствует. На третьей вкладке разница в баллах приводится относительно прежнего рейтинга.</p>
 <p><b>Прежний сводный профиль.</b> Уровни сопоставлены по медианной разнице у участников соседних кубков. При выборе одного турнира расчёт выполняется внутри него. Шкалы отличаются. Общий рейтинг экспериментальный. Скорость и выносливость дают по 25%, точность по 20%, темп по 5% для каждого положения. Это игровая оценка, а не официальный зачёт.</p>
 </details>
 <details><summary>Источники IBU и контроль данных</summary><p id="coverage"></p><div class="sources" id="sources"></div></details>
@@ -170,6 +307,7 @@ table.audit tr.flagged td{background:#fff3dc;color:#6c3206}
 __LEVEL_JS__
 const el=id=>document.getElementById(id), seasonData=JSON.parse(el('season').textContent), labels={SWRL:'КМ',SIBU:'IBU',JIBU:'ЮК'}, base='https://bthreports.blob.core.windows.net/docs/2526/BT/';
 const rangeData={...seasonData,...seasonData.rangeComparison};
+const raceLabel=s=>s.olympic?'ОИ':labels[s.cup];
 let data=seasonData;
 el('version').textContent=data.version;
 el('minFinishes').textContent=data.minFinishes;
@@ -184,8 +322,211 @@ const original=(r,k)=>k in r.metrics?r.metrics[k].score:r[k];
 const delta=(v,b)=>v==null||b==null?'—':(v>b?'+':'')+fmt(v-b);
 let sex='M',sort='overall',dir=-1,shown=[],open=-1,mode='classic',group=[],settings;
 const scores=new Map();
-const val=(r,k)=>mode==='raw'&&times.includes(k)?r.gaps[k]:
- mode==='points'&&k in names?scores.get(r)[k]:original(r,k);
+const relativeNames={ski:'Ход',accuracy:'Точность',tempo:'Темп стрельбы'};
+const skillNames={speed:'Скорость',endurance:'Выносливость',pronePct:'Точность лёжа',standingPct:'Точность стоя',prone:'Темп лёжа',standing:'Темп стоя'};
+let stabilityNames=skillNames;
+let stableMode=seasonData.stabilitySettings.mode;
+let params;
+const evaluated=new Map();
+const usingRelative=()=>stableMode==='relative';
+const sizeLabel=k=>isSki(k)?'гон.':k.endsWith('Pct')?'выстр.':'руб.';
+const roundSkill=v=>Math.max(1,Math.min(100,Math.floor(v+.5000000001)));
+function calcStability(x,k,m){
+ const cfg=params[k], acc=k.endsWith('Pct');
+ const minimum=isSki(k)?data.stabilitySettings.minSkiRaces:data.stabilitySettings.minSamples;
+ const valid=x.eligible&&m.n>=minimum&&m.value!=null;
+ const absolute=valid?roundSkill(acc?80-cfg.factor*(m.value-1):100-cfg.factor*m.value):null;
+ const effectiveC=valid?cfg.c*(isSki(k)&&m.n===2?Number(el('twoRaceFactor').value):1):null;
+ const weight=valid?m.size/(m.size+effectiveC):null;
+ const smoothed=valid?roundSkill(cfg.base+(absolute-cfg.base)*weight):null;
+ return {...m,absolute,weight,smoothed,effectiveC,source:valid?'measured':null,pairedFrom:null};
+}
+function completePair(metrics,[a,b]){
+ for(const [key,other] of [[a,b],[b,a]]){
+  const m=metrics[key],ref=metrics[other],base=params[key].base;
+  if(m.source==='measured')continue;
+  if(ref.source==='measured'){
+   m.smoothed=roundSkill(base+(ref.smoothed-base)*data.stabilitySettings.pairWeight);
+   m.source='paired';m.pairedFrom=other;
+  }else{
+   m.smoothed=base;m.source='base';
+  }
+ }
+}
+function evaluateStability(x){
+ if(usingRelative())return x.stability;
+ const result={};
+ for(const k in skillNames){
+  const original=x.stabilitySkills[k];
+  const metric=calcStability(x,k,original);
+  if(isSki(k))metric.raw=calcStability(x,k,original.raw);
+  result[k]=metric;
+ }
+ if(x.eligible){
+  for(const pair of data.stabilitySettings.pairs)completePair(result,pair);
+  completePair({speed:result.speed.raw,endurance:result.endurance.raw},['speed','endurance']);
+ }
+ return result;
+}
+function activeMetric(x,k){
+ const m=evaluated.get(x)[k];
+ return !usingRelative()&&isSki(k)&&el('stableSki').value==='raw'?m.raw:m;
+}
+function stableScore(x,k){
+ const m=activeMetric(x,k);
+ return usingRelative()?m.score:m[stableMode];
+}
+function showStableControls(){
+ el('skiChoice').hidden=el('stableControls').hidden=usingRelative();
+ el('twoRaceOption').hidden=stableMode!=='smoothed';
+ for(const b of document.querySelectorAll('[data-stable]'))b.setAttribute('aria-pressed',String(b.dataset.stable===stableMode));
+ for(const input of el('stableParams').querySelectorAll('input')){
+  input.disabled=stableMode==='absolute'&&input.dataset.param!=='factor';
+ }
+ const info=usingRelative()?'Три прежние оценки по месту в группе. Сохранены для сравнения.':
+  stableMode==='absolute'?'Шесть оценок стабильности по собственным замерам. Объём выборки не меняет балл.':
+  'Если своих замеров мало, берём половину разницы между парным баллом и базой. Оценки по паре и по базе подписаны.';
+ const bases=Object.keys(skillNames).map(k=>params[k].base);
+ const summary=bases.every((v,i)=>v===(i<2?70:80))?'База хода 70, точности и темпа 80.':'Базы по порядку столбцов · '+bases.join(' / ')+'.';
+ el('stableSummary').textContent=(stableMode==='smoothed'?summary+' ':'')+info;
+}
+function refreshStability(){
+ if(mode!=='stability')return;
+ const current=shown[open];
+ showStableControls();
+ render();
+ const idx=shown.indexOf(current);
+ if(idx>=0)expand(el('body').querySelector('[data-i="'+idx+'"]'));
+}
+function initStability(){
+ el('twoRaceFactor').value=data.stabilitySettings.twoRaceFactor;
+ params=JSON.parse(JSON.stringify(seasonData.stabilitySettings.metrics));
+ el('stableParams').innerHTML=Object.keys(skillNames).map(k=>{
+  const field=(id,title,min,step)=>'<label>'+title+'<input type="number" data-skill="'+k+'" data-param="'+id+
+   '" aria-label="'+skillNames[k]+' · '+title+'" step="'+step+'" min="'+min+'" '+
+   (id==='base'?'max="100"':'')+' value="'+params[k][id]+'"></label>';
+  return '<fieldset><legend>'+skillNames[k]+'</legend>'+field('base','База',1,1)+field('factor','Коэффициент',0,0.1)+
+   field('c','C · '+sizeLabel(k),0,0.5)+'<small>'+(k.endsWith('Pct')?'80 − коэффициент × (K − 1)':'100 − коэффициент × разброс')+'</small></fieldset>';
+ }).join('');
+ showStableControls();
+}
+function editStability(e){
+ const input=e.target,{skill,param}=input.dataset;
+ const value=input.valueAsNumber;
+ if(!Number.isFinite(value)||value<Number(input.min)||(param==='base'&&(value>100||!Number.isInteger(value)))){
+  if(e.type==='change')input.value=params[skill][param];
+  return;
+ }
+ if(params[skill][param]===value)return;
+ params[skill][param]=value;
+ refreshStability();
+}
+el('stableParams').oninput=el('stableParams').onchange=editStability;
+el('stableSki').onchange=el('twoRaceFactor').onchange=refreshStability;
+el('histStep').onchange=el('histMetric').onchange=el('measuredOnly').onchange=distribution;
+el('resetStability').onclick=()=>{el('stableSki').value='adjusted';initStability();refreshStability()};
+for(const btn of document.querySelectorAll('[data-stable]'))btn.onclick=()=>{
+ stableMode=btn.dataset.stable;
+ stabilityNames=usingRelative()?relativeNames:skillNames;
+ if(sort.startsWith('stable-')&&!(sort.slice(7) in stabilityNames)){
+  sort='stable-'+(usingRelative()?'ski':'speed');dir=-1;
+ }
+ refreshStability();
+};
+initStability();
+function distribution(){
+ const step=Number(el('histStep').value);
+ const bounds=Array.from({length:100/step},(_,i)=>Math.max(1,100-step*(i+1)));
+ const skills=el('histMetric').value==='skills', labels=skills?skillNames:stabilityNames;
+ el('histSource').hidden=!skills&&stableMode!=='smoothed';
+ const ownOnly=!el('histSource').hidden&&el('measuredOnly').checked;
+ const titles=bounds.map((low,i)=>low+'–'+(i?bounds[i-1]-1:100));
+ const rows=Object.keys(labels).map(k=>{
+  const bins=bounds.map(()=>0);
+  let missing=0;
+  for(const p of shown){
+   const measured=skills?!p.copiedFrom[k]:activeMetric(p,k).source==='measured';
+   const v=ownOnly&&!measured?null:skills?scores.get(p)[k]:stableScore(p,k);
+   if(v==null)missing++;else bins[bounds.findIndex(low=>v>=low)]++;
+  }
+  const total=shown.length-missing;
+  return '<tr><th scope="row">'+labels[k]+'</th>'+bins.map(n=>'<td style="--share:'+
+    (total?100*n/total:0)+'%">'+n+'</td>').join('')+'<td>'+missing+'</td></tr>';
+ }).join('');
+ el('stableHist').innerHTML='<table><thead><tr><th>Характеристика</th>'+titles.map(t=>'<th>'+t+'</th>').join('')+
+  '<th>'+(ownOnly?'Нет своего':'Нет балла')+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function measureText(k,m){
+ if(m.value==null)return '—';
+ return k.endsWith('Pct')?'×'+fmt(m.value):fmt(m.value)+(isSki(k)?' с/км':' с/руб.');
+}
+function detailSkills(x,keys){
+ return '<div class="spreadGrid">'+keys.map(k=>{
+  const m=activeMetric(x,k), pair=evaluated.get(x)[k],cfg=params[k];
+  const reason=!x.eligible?'Ниже порога сезона':m.n<(isSki(k)?data.stabilitySettings.minSkiRaces:data.stabilitySettings.minSamples)?'Мало замеров':'Нет ожидаемого разброса';
+  let change='<p>'+reason+'</p>';
+  if(m.source==='measured'){
+   change='<div class="scorePair"><span class="'+(stableMode==='smoothed'?'muted':'')+'">'+
+    m.absolute+'</span> → <span class="'+(stableMode==='absolute'?'muted':'')+'">'+m.smoothed+
+    '</span><small>до → после</small></div>База '+cfg.base+' · вес замеров '+fmt(m.weight*100,1)+'%'+
+    (isSki(k)&&m.n===2?' · C = '+fmt(m.effectiveC,1):'');
+  }else if(stableMode==='smoothed'&&m.source==='paired'){
+   const src=activeMetric(x,m.pairedFrom);
+   change='<p class="copy">По паре · '+skillNames[m.pairedFrom]+' '+src.smoothed+'</p>'+
+    cfg.base+' + ('+src.smoothed+' − '+cfg.base+') × 0,5 → <b>'+m.smoothed+'</b>';
+  }else if(stableMode==='smoothed'&&m.source==='base'){
+   change='<p>База · '+m.smoothed+'</p>В обеих характеристиках мало данных.';
+  }
+  const text=isSki(k)?'С поправкой '+measureText(k,pair)+' · без неё '+measureText(k,pair.raw):
+   k.endsWith('Pct')?'Разброс промахов '+fmt(m.sd)+' · ожидаемый '+fmt(m.expectedSd)+' · '+measureText(k,m):
+   'Среднее '+fmt(m.mean)+' с · разброс '+measureText(k,m);
+  return '<div><div class="mainScore">'+skillNames[k]+' · '+(scores.get(x)[k]??'—')+copyLabel(x,k)+'</div>'+
+   '<strong>Стабильность · '+(stableScore(x,k)??'—')+'</strong> · '+m.size+' '+sizeLabel(k)+change+'<br>'+text+'</div>';
+ }).join('')+'</div>';
+}
+const dateRu=v=>v?v.split('-').reverse().join('.'):'—';
+el('ageNote').textContent='Возраст в полных годах на '+dateRu(seasonData.ageAsOf)+' · первая учтённая гонка сезона. Дата рождения указана под возрастом.';
+function testEndurance(){
+ const group=el('cup').value,n=el('priorCount').value;
+ const trials=data.enduranceTrials.filter(t=>t.sex===sex&&(group==='ALL'||t.cup===group)&&
+  (n==='all'||(n==='one'?t.n===1:t.n>1)));
+ const labels={individual:'Индивидуалки',sprint:'Спринты',blend:'Смешанный вариант'};
+ const errors=Object.keys(labels).map(k=>trials.reduce((sum,t)=>sum+t[k],0)/trials.length);
+ el('testScores').innerHTML=trials.length?Object.values(labels).map((name,i)=>
+  '<div class="'+(errors[i]===Math.min(...errors)?'best':'')+'">'+name+'<b>'+fmt(errors[i])+' с/км</b></div>').join(''):'Недостаточно наблюдений';
+ el('testSample').textContent='Прогнозов · '+trials.length+'   /   Гонок · '+new Set(trials.map(t=>t.race)).size;
+}
+el('priorCount').onchange=testEndurance;
+function stabilityCell(x,k){
+ const m=activeMetric(x,k),v=stableScore(x,k);
+ const unit=k==='ski'?' с/км':k==='tempo'?' с/руб.':'';
+ const raw=usingRelative()?(m.value==null?'—':(k==='accuracy'?'×':'')+fmt(m.value)+unit):measureText(k,m);
+ const score=v==null?'—':'<b>'+v+'</b> <meter min="0" max="100" value="'+v+'"></meter>';
+ const size=usingRelative()?'n = '+m.n:m.size+' '+sizeLabel(k);
+ let note='';
+ if(stableMode==='smoothed'&&m.source==='paired')note='<small class="copy">По паре · '+skillNames[m.pairedFrom]+'</small>';
+ if(stableMode==='smoothed'&&m.source==='base')note='<small class="baseNote">База · нет пары</small>';
+ if(stableMode==='smoothed'&&isSki(k)&&m.n===2&&m.source==='measured')note='<small class="twoOnly">Вес замеров '+fmt(m.weight*100,0)+'%</small>';
+ return '<div class="stableCell">'+score+'<small>'+raw+' · '+size+'</small>'+note+'</div>';
+}
+function stabilityDetails(x){
+ if(!usingRelative())return skillGroups.map(g=>'<h2>'+g.title+'</h2>'+detailSkills(x,g.keys)).join('');
+ return '<div class="spreadGrid">'+Object.keys(stabilityNames).map(k=>{
+  const m=x.stability[k],titles=k==='ski'?['Спринты','Индивидуалки']:['Лёжа','Стоя'];
+  const u=k==='ski'?' с/км':k==='tempo'?' с/руб.':' пром./серию';
+  return '<div><strong>'+stabilityNames[k]+' · '+(m.score??'—')+'</strong><br>'+
+   m.parts.map((v,j)=>titles[j]+' · '+v.n+' зам. · разброс '+(v.sd==null?'—':fmt(v.sd)+u)).join('<br>')+
+   (k==='accuracy'?'<br>Общий разброс '+fmt(m.sd)+' · ожидаемый '+fmt(m.expectedSd):'')+
+   '<br>Степеней свободы · '+m.df+(m.peers?' · В сравнении '+m.peers:'')+'</div>';
+ }).join('')+'</div>';
+}
+const skillGroups=[
+ {title:'Лыжный ход',type:'ski',keys:['speed','endurance'],relative:['ski']},
+ {title:'Стрельба',type:'shoot',keys:['pronePct','standingPct','prone','standing'],relative:['accuracy','tempo']}
+];
+const hasRating=()=>mode==='points'||mode==='stability';
+const val=(r,k)=>mode==='stability'&&k.startsWith('stable-')?stableScore(r,k.slice(7)):
+ mode==='raw'&&times.includes(k)?r.gaps[k]:hasRating()&&k in names?scores.get(r)[k]:original(r,k);
 let levels,lastKey;
 function resetLevel(){
  for(const [key,v] of Object.entries(data.levelDefaults))el(key).value=v;
@@ -214,7 +555,7 @@ function calibrate(){
   season:'Разница сезонных средних по каждому общему участнику. Весь кубок получает одну медиану для каждого показателя.',
   race:'Для каждой гонки и каждого рубежа берём медиану разностей у общих участников. При нехватке используем сезонную медиану.'
  };
- const text=cup==='SWRL'?'Кубок мира задаёт шкалу. Его результаты остаются без поправки.':
+ const text=cup==='SWRL'?'Кубок мира и Олимпиада задают шкалу. Их результаты остаются без поправки.':
   notes[config.method]+(config.method==='none'?'':' КМ → IBU → ЮК. Пороги влияют только на выбор ориентиров.');
  el('levelInfo').innerHTML=text+(fallback?' <strong>Замена сезонной медианой · '+fallback+' отрезков.</strong>':'')+
   (missing?' <strong>Нет ориентиров для '+missing+' отрезков. Оценки с ними скрыты. Снизьте порог финишей.</strong>':'');
@@ -259,7 +600,7 @@ function audit(x){
  const entries=[];
  for(const [i,...tail] of x.splits){
   const src=data.sources[i];
-  const ref='<a href="'+src.url+'" target="_blank" rel="noopener">'+labels[src.cup]+' · '+esc(src.date)+' · '+esc(src.venue)+'</a>';
+  const ref='<a href="'+src.url+'" target="_blank" rel="noopener">'+raceLabel(src)+' · '+esc(src.date)+' · '+esc(src.venue)+'</a>';
   for(const [k,j,v] of splitGaps(src,[i,...tail])){
    const a=levels.slots[i][j],shift=a.shift;
    const label=j?(k==='prone'?'Лёжа':'Стоя')+' №'+j+' · с':(k==='speed'?'Спринт':'Инд.')+' · с/км';
@@ -305,8 +646,8 @@ function points(x,s,gaps=x.gaps){
  }
  return a;
 }
-function setup(){
- settings=JSON.parse(JSON.stringify(data.defaults));
+function setup(initial=data.defaults){
+ settings=JSON.parse(JSON.stringify(initial));
  el('weights').innerHTML=attributes.map(k=>'<label class="weight">'+names[k]+
   '<input type="number" min="0" max="100" step="1" id="w-'+k+'" value="'+settings.weights[k]+'"></label>').join('');
  function slider(k,type,label,min,max,step){
@@ -379,18 +720,32 @@ for(const btn of document.querySelectorAll('[data-timing]'))btn.onclick=()=>{
  chosenTiming=btn.dataset.timing;
  selectTiming();
 };
+// Вторая и третья вкладки используют общие настройки. Четвёртая хранит свои.
+let otherModel={timing:'shooting',settings:seasonData.defaults,level:seasonData.levelDefaults};
+function swapModel(personal){
+ const previous={timing:chosenTiming,settings,level:settings.level};
+ chosenTiming=otherModel.timing;
+ setup(otherModel.settings);
+ for(const [key,v] of Object.entries(otherModel.level))el(key).value=v;
+ otherModel=previous;
+ el(personal?'modelLevels':'levelHome').append(document.querySelector('.levelrow'),el('levelInfo'));
+ el(personal?'modelControls':'calcHome').append(el('calc'));
+}
 function switchMode(next){
+ if((next==='stability')!==(mode==='stability'))swapModel(next==='stability');
  mode=next;
  for(const btn of document.querySelectorAll('[data-mode]'))btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode));
  el('hint').textContent=({
+ stability:'Вверху ячейки — основной балл, ниже — стабильность. Нажмите на название показателя или на «Стабильность» для сортировки. Веса и шкалы здесь независимы от вкладки 3.',
  classic:'Прежняя шкала Z с Range Time · лидер по времени получает 100. Точность показана в процентах.',
  raw:'Верхняя строка — RAW и число измерений. Ниже — отставание с выбранной поправкой. Сортировка по RAW. Нажмите на спортсмена для разбора по гонкам.',
  points:'Под баллами — разница с прежним рейтингом. Выберите спортсмена для сравнения или нажмите на строку таблицы.'
  })[mode];
  el('levels').hidden=mode==='classic';
- el('calc').hidden=mode!=='points';
+ el('stabilityInfo').hidden=mode!=='stability';
+ el('calc').hidden=!hasRating();
  sort=mode==='raw'?'speed':'overall';dir=mode==='raw'?1:-1;
- el('body').closest('.frame').scrollTop=0;
+ el('body').closest('.frame').scrollTo(0,0);
  selectTiming();
 }
 function changeGroup(){
@@ -401,30 +756,88 @@ function changeGroup(){
  nat.innerHTML='<option value="">Все сборные</option>'+nations.map(n=>'<option>'+esc(n)+'</option>').join('');
  if(nations.includes(keep))nat.value=keep;
  const checks=data.checks.filter(r=>r.sex===sex&&(el('cup').value=='ALL'||r.cup==el('cup').value));
- el('coverage').textContent=checks.map(c=>labels[c.cup]+' · '+c.races+' гонок · '+c.finishes+' финишей').join('  /  ');
+ el('coverage').textContent=checks.map(c=>(c.cup==='SWRL'?'КМ + ОИ':labels[c.cup])+' · '+c.races+' гонок · '+c.finishes+' финишей').join('  /  ');
  el('sources').innerHTML=checks.map(c=>'<a href="'+base+c.cup+'/'+c.cup[0]+sex+'TS.pdf" target="_blank" rel="noopener">Зачёт '+labels[c.cup]+'</a>').join('')+
- data.sources.filter(r=>checks.some(c=>r.cup===c.cup&&r.sex===sex)).map(r=>'<a href="'+r.url+'" target="_blank" rel="noopener">'+labels[r.cup]+' · '+esc(r.date)+' · '+r.path.split('/')[2]+'</a>').join('');
+ data.sources.filter(r=>checks.some(c=>r.cup===c.cup&&r.sex===sex)).map(r=>'<a href="'+r.url+'" target="_blank" rel="noopener">'+raceLabel(r)+' · '+esc(r.date)+' · '+r.path.split('/')[2]+'</a>').join('');
  update();
 }
 function complete(x){
+ if(mode==='stability')return attributes.every(k=>scores.get(x)[k]!=null)&&Object.keys(stabilityNames).every(k=>stableScore(x,k)!=null);
  return mode==='classic'?x.overall!=null:x.eligible&&times.every(k=>scores.get(x)[k]!=null);
+}
+function sortButton(k,title,label=title){
+ return '<button data-key="'+k+'" aria-label="'+label+'" class="'+
+  (k.startsWith('stable-')?'stableSort ':'')+(sort===k?'current':'')+'">'+title+
+  (sort===k?(dir===1?' ↑':' ↓'):'')+'</button>';
+}
+function combinedHeader(identity,cols){
+ const fixed=(k,n)=>'<th rowspan="2"'+(k==='name'?' class="person"':'')+'>'+sortButton(k,n)+'</th>';
+ let top='<tr><th rowspan="2">№</th>'+identity.map(([k,n])=>fixed(k,n)).join(''), lower='';
+ for(const g of skillGroups){
+  const keys=usingRelative()?[...g.keys,...g.relative.map(k=>'stable-'+k)]:g.keys;
+  top+='<th class="'+g.type+'Band" scope="colgroup" colspan="'+keys.length+'">'+g.title+'</th>';
+  for(const k of keys){
+   const relative=k.startsWith('stable-');
+   const title=relative?relativeNames[k.slice(7)]:skillNames[k];
+   cols.push([k,title]);
+   const button=relative?sortButton(k,'Стабильность<br>'+title,'Стабильность · '+title):
+    sortButton(k,title)+(usingRelative()?'':sortButton('stable-'+k,'Стабильность','Стабильность · '+title));
+   lower+='<th class="'+g.type+'Head">'+button+'</th>';
+  }
+ }
+ cols.push(['overall',names.overall]);
+ return top+fixed('overall',names.overall)+'</tr><tr>'+lower+'</tr>';
+}
+function skillCell(x,k){
+ if(k.startsWith('stable-'))return stabilityCell(x,k.slice(7));
+ const value=scores.get(x)[k],accuracy=k.endsWith('Pct');
+ const raw=accuracy?fmt(x[k])+'%':gap(levels.adjusted.get(x)[k])+' '+unit(k);
+ const note=copyLabel(x,k)||'<small>'+raw+'</small>';
+ const primary='<div class="skillValue"><span class="chip '+(value===100?'top':value>=90?'high':'')+'">'+
+  (value??'—')+'</span>'+note+'</div>';
+ return primary+(usingRelative()?'':stabilityCell(x,k));
 }
 function render(){
  open=-1;
- const cols=[['name','Спортсмен'],['nat','Страна'],['n','Гонки'],...Object.entries(names)];
+ const stable=mode==='stability';
+ if(stable){
+  testEndurance();
+  evaluated.clear();
+  for(const p of group)evaluated.set(p,evaluateStability(p));
+ }
+ const identity=[['name','Спортсмен'],['nat','Страна'],['age','Возраст'],['n','Гонки']];
+ const cols=stable?[...identity]:[...identity,...Object.entries(names)];
  if(mode==='raw'){
   cols.pop();
   for(const pair of cols)if(times.includes(pair[0]))pair[1]=titles[pair[0]]+'<br>'+unit(pair[0]);
  }
+ const smooth=stable&&stableMode==='smoothed';
+ const filter=el('scope');
+ filter.querySelector('[value="copied"]').textContent=stable?'Перенос основного балла':'С переносом балла';
+ for(const key of ['paired','baseOnly','measured']){
+  filter.querySelector('[value="'+key+'"]').hidden=!smooth;
+  if(!smooth&&filter.value===key)filter.value='ok';
+ }
+ const hasSource=(x,source)=>smooth&&Object.keys(skillNames).some(k=>activeMetric(x,k).source===source);
+ const own=x=>smooth&&Object.keys(skillNames).every(k=>activeMetric(x,k).source==='measured');
  const q=el('query').value.trim().toUpperCase(),scope=el('scope').value;
  const copied=x=>Object.keys(x.copiedFrom).some(k=>copyLabel(x,k));
- shown=group.filter(x=>(!el('nation').value||x.nat===el('nation').value)&&(x.name+' '+x.nat).toUpperCase().includes(q)&&({ok:x.eligible,copied:copied(x),review:x.reviews.length>0,excluded:x.reviews.some(excluded),full:complete(x),missing:x.eligible&&!complete(x),small:!x.eligible,any:true}[scope]));
+ shown=group.filter(x=>(!el('nation').value||x.nat===el('nation').value)&&(x.name+' '+x.nat).toUpperCase().includes(q)&&({ok:x.eligible,copied:copied(x),paired:hasSource(x,'paired'),baseOnly:hasSource(x,'base'),measured:own(x),review:x.reviews.length>0,excluded:x.reviews.some(excluded),full:complete(x),missing:x.eligible&&!complete(x),small:!x.eligible,any:true}[scope]));
  shown.sort((a,b)=>{const x=val(a,sort),y=val(b,sort);if(x==null||y==null)return Number(x==null)-Number(y==null);return dir*(typeof x=='string'?x.localeCompare(y):x-y)||a.name.localeCompare(b.name)});
- if(mode==='points')picker();
- el('stats').innerHTML='<b>Профилей · '+shown.length+'</b> &nbsp; Полных · '+shown.filter(complete).length+' &nbsp; С переносом · '+shown.filter(copied).length+' &nbsp; Исключено замеров · '+shown.reduce((s,x)=>s+x.reviews.filter(excluded).length,0)+' &nbsp; Финишей · '+shown.reduce((s,x)=>s+x.n,0);
- el('head').innerHTML='<tr><th>№</th>'+cols.map(([k,n])=>'<th><button data-key="'+k+'">'+n+(sort===k?(dir==1?' ↑':' ↓'):'')+'</button></th>').join('')+'</tr>';
+ if(hasRating())picker();
+ if(stable)distribution();
+ const stableStats=smooth?' &nbsp; Стабильность по замерам · '+shown.filter(own).length+
+  ' &nbsp; По паре · '+shown.filter(x=>hasSource(x,'paired')).length+' &nbsp; С базой · '+shown.filter(x=>hasSource(x,'base')).length:'';
+ el('stats').innerHTML='<b>Профилей · '+shown.length+'</b> &nbsp; Полных · '+shown.filter(complete).length+
+  ' &nbsp; Перенос балла · '+shown.filter(copied).length+stableStats+
+  ' &nbsp; Исключено замеров · '+shown.reduce((s,x)=>s+x.reviews.filter(excluded).length,0)+' &nbsp; Финишей · '+shown.reduce((s,x)=>s+x.n,0);
+ el('profiles').classList.toggle('combined',stable);
+ el('head').innerHTML=stable?combinedHeader(identity,cols):
+  '<tr><th>№</th>'+cols.map(([k,n])=>'<th>'+sortButton(k,n,n.replaceAll('<br>',' '))+'</th>').join('')+'</tr>';
  function cell(x,k){
   const v=val(x,k);
+  if(k==='age')return (x.age??'—')+'<small>'+dateRu(x.birthDate)+'</small>';
+  if(stable&&(k in skillNames||k.startsWith('stable-')))return skillCell(x,k);
   if(k==='name'&&x.reviews.length){
    const n=x.reviews.filter(excluded).length;
    return esc(v)+' <small class="flag">'+(n?'Исключено · '+n:'Исключение только в Range Time')+'</small>';
@@ -438,44 +851,60 @@ function render(){
   const diff=mode==='points'&&prev!=null&&v!=null?'<small class="'+(v>prev?'gain':v<prev?'loss':'')+'">'+delta(v,prev)+'</small>':'';
   return (k==='overall'?fmt(v):'<span class="chip '+(v===100?'top':v>=90?'high':'')+'">'+(v??'—')+'</span>')+copyLabel(x,k)+diff;
  }
- el('body').innerHTML=shown.map((x,i)=>'<tr class="data" tabindex="0" data-i="'+i+'"><td>'+(i+1)+'</td>'+cols.map(([k])=>'<td'+(mode==='raw'&&times.includes(k)?' class="time"':'')+'>'+cell(x,k)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+(cols.length+1)+'">Нет совпадений. Попробуйте снять фильтры.</td></tr>';
+ function cellClass(k){
+  if(mode==='raw'&&times.includes(k))return 'time';
+  if(!stable||!(k in skillNames||k.startsWith('stable-')))return '';
+  return 'skill'+(k==='speed'?' skiStart':k==='pronePct'?' shootStart':'');
+ }
+ el('body').innerHTML=shown.map((x,i)=>'<tr class="data" tabindex="0" data-i="'+i+'"><td>'+(i+1)+'</td>'+
+  cols.map(([k])=>'<td class="'+cellClass(k)+'">'+cell(x,k)+'</td>').join('')+'</tr>').join('')||
+  '<tr><td colspan="'+(cols.length+1)+'">Нет совпадений. Попробуйте снять фильтры.</td></tr>';
 }
 function raceList(x){
  return x.splits.map(([id,course,...ranges])=>{
   const s=data.sources[id],c=s.bestCourseTenths;
   const ski=s.ski&&course!=null?'Ход ('+fmt(course/10,1)+' − '+fmt(c/10,1)+') / '+fmt(s.km,1)+' = '+gap((course-c)/(10*s.km))+' с/км · ':'';
   const bouts=ranges.map((v,j)=>(s.stance[j]==='P'?'Л':'С')+(j+1)+' '+(v==null?'—':gap((v-(s.bestShootingTenths??s.bestRangeTenths)[j])/10,1))).join(' · ');
-  return '<li><a target="_blank" rel="noopener" href="'+s.url+'">'+labels[s.cup]+' · '+esc(s.date)+' · '+esc(s.venue)+' · '+s.path.split('/')[2]+'</a> &nbsp; '+ski+bouts+'</li>';
+  const result=s.resultUrl?' · <a target="_blank" rel="noopener" href="'+s.resultUrl+'">Итоги ОИ</a>':'';
+  return '<li><a target="_blank" rel="noopener" href="'+s.url+'">'+raceLabel(s)+' · '+esc(s.date)+' · '+esc(s.venue)+' · '+s.path.split('/')[2]+'</a>'+result+' &nbsp; '+ski+bouts+'</li>';
  }).join('');
 }
 function expand(row){
  if(!row)return;
  const i=+row.dataset.i,x=shown[i];
- if(mode==='points'){el('athlete').value=group.indexOf(x);preview()}
+ if(hasRating()){el('athlete').value=group.indexOf(x);preview()}
  document.querySelector('.more')?.remove();document.querySelector('.open')?.classList.remove('open');
  if(i===open){open=-1;return}open=i;row.classList.add('open');
- const parts=Object.entries(x.counts).map(([k,v])=>labels[k]+' '+v);
+ const og=x.splits.filter(([i])=>data.sources[i].olympic).length;
+ const parts=Object.entries(x.counts).map(([k,v])=>k==='SWRL'&&og?'КМ '+(v-og)+' · ОИ '+og:labels[k]+' '+v);
+ const birth='Дата рождения · '+dateRu(x.birthDate)+' · Возраст на '+dateRu(data.ageAsOf)+' · '+(x.age??'—');
+ parts.push(x.bioUrl?'<a target="_blank" rel="noopener" href="'+esc(x.bioUrl)+'">'+birth+' ↗ IBU</a>':birth);
  const desc=times.map(k=>{
   const m=x.metrics[k],v=mode==='classic'?(m.delta==null?'—':(m.delta>0?'+':'')+fmt(m.delta)+'%'):gap(x.gaps[k])+' → '+gap(levels.adjusted.get(x)[k])+' '+unit(k);
   return titles[k]+' · '+v+' (n = '+(mode==='classic'?m.n:x.gapCounts[k])+')';
  });
  const shot='Лёжа '+x.ph+'/'+x.shots+' ('+fmt(x.pronePct)+'%) · Стоя '+x.sh+'/'+x.shots+' ('+fmt(x.standingPct)+'%)';
  const note=!x.eligible?'Недостаточно финишей для рейтинга ('+x.n+' из '+data.minFinishes+').':!complete(x)?'Профиль неполный.':'';
- const more=reviewNote(x)+(mode==='classic'?'':'<details open><summary>RAW → с поправкой по гонкам</summary>'+audit(x)+'</details>')+
+ const more=reviewNote(x)+(mode==='stability'?stabilityDetails(x):'')+
+  (mode==='classic'?'':'<details'+(mode==='stability'?'':' open')+'><summary>RAW → с поправкой по гонкам</summary>'+audit(x)+'</details>')+
   '<details><summary>Гонки и протоколы · '+x.n+'</summary><p>Л и С — положение, цифра — номер рубежа. Все отставания на стрельбище даны в секундах. Прочерк означает исключённый интервал.</p><ol>'+raceList(x)+'</ol></details>';
- row.insertAdjacentHTML('afterend','<tr class="more"><td colspan="'+(mode==='raw'?10:11)+'"><strong>'+parts.join(' &nbsp; / &nbsp; ')+'</strong> &nbsp; '+note+'<div class="note">'+desc.join(' &nbsp; / &nbsp; ')+'<br>'+shot+'</div>'+more+'</td></tr>');
+ row.insertAdjacentHTML('afterend','<tr class="more"><td colspan="'+row.cells.length+'"><strong>'+parts.join(' &nbsp; / &nbsp; ')+'</strong> &nbsp; '+note+'<div class="note">'+desc.join(' &nbsp; / &nbsp; ')+'<br>'+shot+'</div>'+more+'</td></tr>');
 }
 function selection(){
  const result={version:data.version,season:data.season,mode,sex,timing:data.timing,cup:el('cup').value,
-  minFinishes:data.minFinishes,
-  settings:mode==='points'?settings:mode==='raw'?{level:settings.level}:null,
+  minFinishes:data.minFinishes,ageAsOf:data.ageAsOf,
+  stabilitySettings:mode==='stability'?{...data.stabilitySettings,mode:stableMode,twoRaceFactor:Number(el('twoRaceFactor').value),
+   adjustedSki:usingRelative()||el('stableSki').value==='adjusted',metrics:params}:data.stabilitySettings,
+  settings:hasRating()?settings:mode==='raw'?{level:settings.level}:null,
   sources:data.sources.map(({level,...src},i)=>mode==='classic'||src.sex!==sex?src:{...src,level:levels.slots[i]}),
   profiles:shown.map(x=>{
+   const stability=mode==='stability'?{stabilitySkills:usingRelative()?x.stabilitySkills:evaluated.get(x),
+    displayedStability:Object.fromEntries(Object.keys(stabilityNames).map(k=>[k,stableScore(x,k)]))}:{};
    const {adjustedGaps,fromAdjusted,...base}=x;
    if(mode==='classic')return base;
    const gaps=levels.adjusted.get(x);
    if(mode==='raw')return {...base,adjustedGaps:gaps};
-   return {...base,adjustedGaps:gaps,fromGaps:points(x,settings),fromAdjusted:scores.get(x)};
+   return {...base,...stability,adjustedGaps:gaps,fromGaps:points(x,settings),fromAdjusted:scores.get(x)};
   })};
  return result;
 }
@@ -502,7 +931,7 @@ el('reset').onclick=()=>{el('nation').value='';el('query').value='';el('scope').
 el('export').onclick=()=>{
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(selection(),null,2)],{type:'application/json'}));
- a.download='biathlon-2526-'+mode+'-'+data.timing+'-'+sex+'-'+el('cup').value+(mode==='classic'?'':'-'+settings.level.method)+'.json';
+ a.download='biathlon-2526-'+mode+'-'+data.timing+'-'+sex+'-'+el('cup').value+(mode==='stability'?'-'+stableMode:mode==='classic'?'':'-'+settings.level.method)+'.json';
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 el('athlete').onchange=preview;

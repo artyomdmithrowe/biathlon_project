@@ -21,7 +21,7 @@ def review_table(items, sources):
     rows=[]
     for p,f in items:
         s=sources[f["race"]]
-        label={"JIBU":"ЮК","SIBU":"IBU","SWRL":"КМ"}[s["cup"]]
+        label="ОИ" if s["olympic"] else {"JIBU":"ЮК","SIBU":"IBU","SWRL":"КМ"}[s["cup"]]
         event=escape(s["venue"])+" · "+s["path"].split("/")[2]
         link=f'<a href="{escape(s["url"])}" target="_blank" rel="noopener">{event}</a>'
         pos="Лёжа" if f["position"]=="P" else "Стоя"
@@ -98,7 +98,7 @@ td small{{display:block;color:#536f83}}td:last-child{{white-space:normal;min-wid
 tr:hover{{background:#f3fcfa}}#shots+.scroll td:nth-child(4){{background:#fff2d9;color:#81440c}}
 footer{{padding:24px 0;color:#546d7b}}
 </style><header><div><small>BIATHLON MANAGER · 2025/26</small><h1>Проверка характеристик</h1>
-Сводные профили · От {season['minFinishes']} личных финишей суммарно в Кубке мира, Кубке IBU и Юниорском кубке IBU</div></header>
+Сводные профили · От {season['minFinishes']} личных финишей суммарно в трёх кубках и на Олимпиаде</div></header>
 <main><nav><a href="#shots">Длинные серии · {len(shots)}</a><a href="#outside">Вне коврика · {len(outside)}</a><a href="#changes">Рейтинги до и после</a>
 <a href="#copies">Перенос балла · {len(copied)}</a><a href="ratings.html">Калькулятор ↗</a></nav>
 <p><b>Исключённые времена сохранены для проверки.</b> Длинные серии исключены из обоих расчётов. Задержки только вне коврика исключены из Range Time. Среднее арифметическое считается по оставшимся отставаниям. Попадания и промахи учтены полностью. Здесь показаны и участники ниже порога отбора.
@@ -112,7 +112,7 @@ footer{{padding:24px 0;color:#546d7b}}
 <p>В этих случаях время на коврике учитывается, если оно само не нарушает пороги выше.</p>
 {review_table(outside,season['sources'])}
 <h2 id="changes">Баллы до и после исключений</h2>
-<p>Исходные настройки калькулятора, все три кубка. Показаны прошедшие отбор спортсмены, у которых есть исключения или изменились баллы. Если своих исключений нет, на результат повлиял пересчёт ориентиров. Стрелка показывает изменение после одновременного применения всех правил.</p>
+<p>Исходные настройки калькулятора, все три кубка и Олимпиада. Показаны прошедшие отбор спортсмены, у которых есть исключения или изменились баллы. Если своих исключений нет, на результат повлиял пересчёт ориентиров. Стрелка показывает изменение после одновременного применения всех правил.</p>
 <h3>Shooting Time · основной вариант</h3>
 {changes(profiles,"shooting")}
 <details><summary>Сравнить баллы по Range Time</summary>

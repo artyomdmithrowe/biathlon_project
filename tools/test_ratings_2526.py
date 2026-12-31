@@ -1,12 +1,141 @@
 """Synthetic checks, plus optional full checks against locally cached IBU reports."""
 import json
 import math
+import os
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 import ratings_2526 as model
+import birthdays_2526 as bios
+import stability_2526 as stable
+from datetime import date
+
+
+class StabilityTest(unittest.TestCase):
+    def test_stability_smoothing(self):
+        defaults=stable.STABILITY_DEFAULTS
+        self.assertEqual([defaults[k]["base"] for k in ("speed","endurance")],[70,70])
+        for k in ("pronePct","standingPct","prone","standing"):
+            self.assertEqual(defaults[k]["base"],80)
+        speed=stable.stability_scores("speed",.1,3,True,defaults["speed"])
+        self.assertEqual((speed["absolute"],speed["weight"],speed["smoothed"]),(99,.5,85))
+        self.assertEqual(stable.stability_scores("endurance",0,3,True,defaults["endurance"])["smoothed"],90)
+        acc=stable.stability_scores("pronePct",1.15,10,True,defaults["pronePct"])
+        self.assertEqual((acc["size"],acc["absolute"],acc["smoothed"]),(50,74,76))
+        self.assertEqual(acc["weight"],2/3)
+        tempo=stable.stability_scores("standing",1,10,True,defaults["standing"])
+        self.assertEqual((tempo["size"],tempo["absolute"],tempo["smoothed"]),(10,95,90))
+        self.assertEqual(tempo["weight"],2/3)
+        for v,limit in [(100,1),(0,100)]:
+            raw=stable.stability_scores("standingPct",v,3,True,dict(defaults["standingPct"],c=0))
+            self.assertEqual(raw["smoothed"],limit)
+
+    def test_two_ski_races_keep_measured_score(self):
+        for k,c in (("speed",12),("endurance",6)):
+            m=stable.stability_metric(k,[3,3],True)
+            self.assertEqual(m["source"],"measured")
+            self.assertEqual(m["weight"],2/(2+c))
+            self.assertEqual(m["effectiveC"],c)
+            self.assertIsNone(stable.stability_metric(k,[3],True)["absolute"])
+            self.assertIsNone(stable.stability_metric(k,[3,3],False)["smoothed"])
+        self.assertIsNone(stable.stability_metric("standing",[20,21],True)["smoothed"])
+
+    def test_transfer_halves_both_signs_in_both_directions(self):
+        for pair in stable.PAIRS:
+            for target,other in (pair,pair[::-1]):
+                base=stable.STABILITY_DEFAULTS[target]["base"]
+                for offset in (-19,19):
+                    m=stable.stability_metric(target,[],True)
+                    values={target:m,other:dict(source="measured",smoothed=base+offset)}
+                    stable.complete_pair(values,pair)
+                    self.assertEqual(m["smoothed"],base+(10 if offset>0 else -9))
+                    self.assertEqual((m["source"],m["pairedFrom"]),("paired",other))
+                    self.assertEqual((m["size"],m["absolute"],m["weight"]),(0,None,None))
+                    self.assertEqual(values[other]["smoothed"],base+offset)
+
+    def test_no_recursive_transfer(self):
+        pair=("speed","endurance")
+        metrics={k:stable.stability_metric(k,[3],True) for k in pair}
+        settings={"speed":{"base":60},"endurance":{"base":75}}
+        stable.complete_pair(metrics,pair,settings)
+        for k in pair:
+            self.assertEqual(metrics[k]["source"],"base")
+            self.assertEqual(metrics[k]["smoothed"],settings[k]["base"])
+            self.assertIsNone(metrics[k]["pairedFrom"])
+
+    def test_stability_minimum_and_unknown(self):
+        for values in ([],[0],[0,1],[0,0,0],[5,5,5]):
+            m=stable.stability_metric("pronePct",values,True)
+            self.assertIsNone(m["absolute"])
+            self.assertIsNone(m["smoothed"])
+        self.assertIsNone(stable.stability_metric("speed",[1,1,1],False)["smoothed"])
+        self.assertEqual(stable.stability_metric("speed",[1,1,1],True)["smoothed"],85)
+        self.assertEqual(stable.stability_metric("pronePct",[1,1,1],True)["absolute"],100)
+
+    def test_age_on_common_date(self):
+        start=bios.race_date('TUE 2 DEC 2025')
+        self.assertEqual(start,date(2025,12,2))
+        self.assertEqual(bios.age_at(date(2000,12,2),start),25)
+        self.assertEqual(bios.age_at(date(2000,12,3),start),24)
+        self.assertEqual(bios.age_at(date(2000,2,29),start),25)
+        with self.assertRaises(ValueError):
+            bios.age_at(date(2026,1,1),start)
+
+    def test_missing_profile_keeps_unknown_age(self):
+        season=dict(sources=[dict(date='THU 4 DEC 2025'),dict(date='TUE 2 DEC 2025')],
+                    profiles=[dict(name='A',sex='M',nat='TST')],rangeComparison=dict(profiles=[]))
+        bios.attach_birthdays(season,{})
+        self.assertEqual(season['ageAsOf'],'2025-12-02')
+        self.assertIsNone(season['profiles'][0]['age'])
+
+    def test_spread_separates_groups(self):
+        m=stable.spread([[1,2,3],[100,101,102]])
+        self.assertEqual((m['sd'],m['n'],m['df']),(1,6,4))
+        self.assertEqual(stable.spread([[4,5,6],[99]])['sd'],1)
+        self.assertIsNone(stable.rate(stable.spread([[1,2],[10]]),[1,2]))
+        self.assertLess(stable.rate(m,[0,1,1]),stable.rate(m,[1,1,2]))
+        self.assertEqual(stable.rate(m,[1,1]),50)
+
+    def test_accuracy_relative_to_random_misses(self):
+        steady=stable.spread([[1,1,1],[0,0,0]],True)
+        burst=stable.spread([[0,0,3],[0,0,0]],True)
+        self.assertEqual(steady['value'],0)
+        self.assertEqual(burst['expectedSd'],steady['expectedSd'])
+        self.assertGreater(burst['value'],1)
+        self.assertIsNone(stable.spread([[0,0,0],[0,0,0]],True)['value'])
+
+    def test_forecast_uses_only_prior_finishes(self):
+        sources=[dict(date=f'{i+1} DEC 2025',km=10,bestCourseTenths=1000,ski=k)
+                 for i,k in enumerate(['speed','endurance',None,'endurance','speed'])]
+        p=dict(sex='M',view='SWRL',splits=[[4,9900],[1,1400],[0,1200],[3,1300],[2,None]])
+        t,=stable.check_endurance(dict(sources=sources,profiles=[p],minFinishes=3))
+        self.assertEqual((t['race'],t['n'],t['individual'],t['sprint'],t['blend']),(3,1,1,1,0))
 
 
 class ProfileTest(unittest.TestCase):
+    def test_olympic_calendar(self):
+        for sex in 'MW':
+            for cup in model.CUPS:
+                paths=list(model.races(cup,sex))
+                self.assertEqual(len(paths),len(set(paths)))
+                events=[p.split('/')[2] for p in paths if p.startswith('SWRL/OG__/')]
+                expected=['S'+sex+event for event in ('IN','SP','PU','MS')]
+                self.assertEqual(events,expected if cup=='SWRL' else [])
+        self.assertEqual(model.olympic_result('SWRL/OG__/SWMS/C77D_v1'),
+                         'SWRL/OG__/SWMS/C73E_v1')
+
+    def test_olympic_result_checks_each_bout(self):
+        row=dict(place=1,bib=2,name='TEST Sample',nat='TST',misses=[1,0])
+        path='SWRL/OG__/SWSP/C77B_v1'
+        with patch.object(model,'lines',return_value=['1 2 TEST Sample TST 1 0 1 20:00.0 0.0']):
+            model.check_olympic_results(path,[row])
+            with self.assertRaises(AssertionError):
+                model.check_olympic_results(path,[dict(row,misses=[0,1])])
+            with self.assertRaises(AssertionError):
+                model.check_olympic_results(path,[])
+
     def test_shooting_order(self):
         for event, expected in [('IN',(6,4)),('SI',(6,4)),('PU',(7,3)),
                                 ('MS',(7,3)),('M6',(7,3))]:
@@ -211,21 +340,133 @@ class LevelTest(unittest.TestCase):
 
 @unittest.skipUnless((model.ROOT/'ratings.json').is_file(),'Local season absent')
 class SeasonTest(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("BIATHLON_CHROME"), "Set BIATHLON_CHROME for the browser check")
+    def test_independent_rating_tabs(self):
+        report=(model.ROOT/"ratings.html").read_text(encoding="utf8")
+        check="""
+        <script>
+        try {
+          const verify=(ok,reason)=>{if(!ok)throw Error(reason)};
+          const setWeight=v=>{el('w-speed').value=v;update()};
+          switchMode('points');
+          setWeight(42);
+          switchMode('stability');
+          verify(settings.weights.speed===seasonData.defaults.weights.speed,'initial weights');
+          const row=el('body').rows[0];
+          verify(el('head').querySelector('.skiBand').colSpan===2,'ski');
+          verify(el('head').querySelector('.shootBand').colSpan===4,'shooting');
+          verify(row.querySelectorAll('.skillValue').length===6,'skills');
+          verify(row.querySelectorAll('.stableCell').length===6,'stability');
+          const initial=selection();
+          verify(initial.profiles.every((p,i)=>[...attributes,'overall'].every(
+            k=>p.fromAdjusted[k]===shown[i].fromAdjusted[k])),'season parity');
+          setWeight(17);
+          el('method').value='none';
+          document.querySelector('[data-timing="range"]').click();
+          const custom=selection();
+          verify(custom.settings.weights.speed===17&&custom.profiles.every((p,i)=>
+            p.fromAdjusted.overall===scores.get(shown[i]).overall &&
+            p.displayedStability.speed===stableScore(shown[i],'speed')),'export');
+          switchMode('points');
+          verify(settings.weights.speed===42&&data.timing==='shooting','third tab');
+          switchMode('stability');
+          verify(settings.weights.speed===17&&settings.level.method==='none'&&data.timing==='range','fourth tab');
+          document.title='PASS';
+        }catch(e){document.title='FAIL '+e.message}
+        document.body.textContent=document.title;
+        </script>
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            page=root/"test.html"
+            page.write_text(report.replace("</html>",check+"</html>"),encoding="utf8")
+            result=subprocess.run([os.environ["BIATHLON_CHROME"],"--headless","--disable-extensions",
+                "--disable-background-networking","--no-first-run","--user-data-dir="+str(root/"profile"),
+                "--dump-dom",page.as_uri()],capture_output=True,check=True,timeout=90)
+            title=result.stdout.partition(b"<title>")[2].partition(b"</title>")[0]
+            self.assertEqual(title,b"PASS")
+
     def test_all_profiles(self):
         season=model.compile_season()
         self.assertEqual(season,json.loads((model.ROOT/'ratings.json').read_text('utf8')))
-        self.assertEqual(len({r['path'] for r in season['sources']}),116)
+        self.assertEqual(len(season['sources']),124)
+        self.assertEqual(len({r['path'] for r in season['sources']}),124)
+        olympics={i:r for i,r in enumerate(season['sources']) if r['olympic']}
+        self.assertEqual(len(olympics),8)
+        self.assertEqual(sum(s['finishers'] for s in olympics.values()),534)
+        for src in olympics.values():
+            self.assertEqual(src['cup'],'SWRL')
+            self.assertIn('/SWRL/OG__/',src['resultUrl'])
+            self.assertTrue(all(level is None or level['shift']==0 for level in src['level']))
+        for view in ['ALL',*model.CUPS]:
+            profiles=[p for p in season['profiles'] if p['view']==view]
+            visits=[i for p in profiles for i,*_ in p['splits'] if i in olympics]
+            self.assertEqual(len(visits),534 if view in ('ALL','SWRL') else 0)
+            for p in profiles:
+                self.assertEqual(len({s[0] for s in p['splits']}),p['n'])
+        self.assertEqual(sum(p['n'] for p in season['profiles'] if p['view']=='ALL'),9983)
         self.assertEqual(season['timing'],'shooting')
         self.assertEqual(season['minFinishes'],3)
+        self.assertEqual(season['stabilitySettings']['mode'],'smoothed')
+        self.assertEqual(season['ageAsOf'],'2025-12-02')
+        self.assertEqual(len(season['enduranceTrials']),1059)
+        self.assertEqual(sum(t['n']==1 for t in season['enduranceTrials']),604)
         comparison=season['rangeComparison']
         self.assertEqual(comparison['timing'],'range')
         for x,y in zip(season['profiles'],comparison['profiles'],strict=True):
+            for k in ('age','birthDate','ibuId','bioUrl'):
+                self.assertEqual(x[k],y[k])
+            if x['birthDate']:
+                self.assertEqual(x['age'],bios.age_at(date.fromisoformat(x['birthDate']),
+                                                     date.fromisoformat(season['ageAsOf'])))
+            for k in ('ski','accuracy'):
+                self.assertEqual(x['stability'][k],y['stability'][k])
+            for k in ('speed','endurance','pronePct','standingPct'):
+                self.assertEqual(x['stabilitySkills'][k],y['stabilitySkills'][k])
             self.assertEqual(x['eligible'],x['n']>=3)
             for key in ('name','nat','sex','view','eligible','metrics','overall','ph','sh','shots'):
                 self.assertEqual(x[key],y[key])
             for key in ('speed','endurance','pronePct','standingPct'):
                 self.assertEqual(x['fromAdjusted'][key],y['fromAdjusted'][key])
             for p,timing in [(x,'shooting'),(y,'range')]:
+                for k,m in p['stabilitySkills'].items():
+                    n=p['shots'] if k.endswith('Pct') else p['gapCounts'][k]
+                    self.assertEqual(m['size'],n)
+                    if k in ('speed','endurance'):
+                        self.assertEqual(m['raw']['n'],n)
+                    if k in ('prone','standing'):
+                        pos='P' if k=='prone' else 'S'
+                        samples=[v/10 for i,_,*b in p['splits']
+                                 for st,v in zip(season['sources'][i]['stance'],b)
+                                 if v is not None and st==pos]
+                        if samples:
+                            self.assertAlmostEqual(m['mean'],sum(samples)/len(samples))
+                    ski=k in ('speed','endurance')
+                    valid=p['eligible'] and m['n']>=(2 if ski else 3) and m['value'] is not None
+                    self.assertEqual(m['smoothed'] is not None,p['eligible'])
+                    self.assertEqual(m['absolute'] is not None,valid)
+                    self.assertEqual(m['source']=='measured',valid)
+                    cfg=stable.STABILITY_DEFAULTS[k]
+                    if valid:
+                        c=cfg['c']*(4 if ski and n==2 else 1)
+                        self.assertAlmostEqual(m['weight'],n/(n+c))
+                        self.assertTrue(min(cfg['base'],m['absolute'])<=m['smoothed']
+                                        <=max(cfg['base'],m['absolute']))
+                    elif p['eligible']:
+                        self.assertIsNone(m['weight'])
+                        if m['source']=='paired':
+                            src=p['stabilitySkills'][m['pairedFrom']]
+                            self.assertEqual(src['source'],'measured')
+                            self.assertEqual(m['smoothed'],(cfg['base']+src['smoothed']+1)//2)
+                        else:
+                            self.assertEqual((m['source'],m['smoothed']),('base',cfg['base']))
+                stability=p['stability']
+                self.assertEqual(stability['accuracy']['n']*5,2*p['shots'])
+                self.assertEqual(stability['ski']['n'],p['gapCounts']['speed']+p['gapCounts']['endurance'])
+                self.assertEqual(stability['tempo']['n'],p['gapCounts']['prone']+p['gapCounts']['standing'])
+                for m in stability.values():
+                    if m['score'] is not None:
+                        self.assertTrue(p['eligible'] and 1<=m['score']<=100 and m['df']>=2)
                 for k in ('speed','endurance','pronePct','standingPct'):
                     self.assertEqual(p['beforeExclusions'][k],p['fromAdjusted'][k])
                 for flag in p['reviews']:

@@ -11,6 +11,8 @@ BASE = "https://bthreports.blob.core.windows.net/docs/2526/BT/"
 PROGRAM = ["IN SP PU", "SP PU", "SP PU MS", "SP PU", "SP PU",
            "SI MS", "IN MS", "SP PU", "SP PU MS"]
 TYPES = {"IN":"A", "SI":"A", "SP":"B", "SP2":"B", "PU":"D", "MS":"D", "M6":"D"}
+OLYMPICS = "SWRL/OG__"
+RESULT_TYPES = {"IN":"A", "SP":"B", "PU":"D", "MS":"E"}
 CALENDAR = {
     "SWRL": [(f"SWRL/CP{i:02d}", x) for i,x in enumerate(PROGRAM,1)],
     "SIBU": [("SIBU/CP01","SP SP2 PU"),("SIBU/CP02","IN SP PU"),
@@ -20,6 +22,11 @@ CALENDAR = {
     "JIBU": [("JIBU/CP01","SP SP2 M6"),("JIBU/CP02","IN SP"),
              ("JIBU/CP03","SP SP2 M6"),("JCEU/CH__","IN SP M6"),("JWRL/CH__","IN SP M6")],
 }
+CALENDAR["SWRL"].insert(6, (OLYMPICS, "IN SP PU MS"))
+
+def olympic_result(path):
+    prefix, _ = path.rsplit("/",1)
+    return f"{prefix}/C73{RESULT_TYPES[prefix[-2:]]}_v1"
 
 def races(cup, sex):
     for stage, events in CALENDAR[cup]:
@@ -63,6 +70,7 @@ def fetch(path):
 if __name__ == "__main__":
     reports = [path for cup in CALENDAR for sex in "MW"
                for path in [*races(cup, sex),f"{cup}/{cup[0]}{sex}TS"]]
+    reports += [olympic_result(p) for p in reports if p.startswith(OLYMPICS+"/")]
     with ThreadPoolExecutor(3) as pool:
         list(pool.map(fetch,reports))
     print("Downloaded",len(list((ROOT / "reports").glob("*.txt"))),"reports")
